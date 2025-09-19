@@ -12,15 +12,14 @@ extends CharacterBody2D
 
 var speed = 7.44
 
+var heal = 100 # health
+var nutr = 100 # nutrition
+var hydr = 100 # hydration
+
 func routine():
 	pass
 
 func _physics_process(delta: float) -> void:
-	var input_vec = Vector2(
-		Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left"),
-		Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
-	).normalized()
-	velocity = input_vec * speed
 	move_and_slide()
 	
 	var player_pos_global: Vector2 = global_position
@@ -37,7 +36,8 @@ func terrain_detect(pos_local): # utilizado para definir os terrenos onde o pers
 	if tile_data:
 		var arr = tile_data.get_custom_data('data')
 		if arr:
-			print("Tile sob player:", tile_coords, " | custom data:", arr)
+			pass
+			#print("Tile sob player:", tile_coords, " | custom data:", arr)
 
 func building_detect(pos_local): # utilizado para interações entre o person e os buildings
 	var tile_coords: Vector2i = building_map.local_to_map(pos_local)
@@ -46,7 +46,8 @@ func building_detect(pos_local): # utilizado para interações entre o person e 
 	if tile_data:
 		var arr = tile_data.get_custom_data('data')
 		if arr:
-			print("Tile sob player:", tile_coords, " | custom data:", arr)
+			pass
+			#print("Tile sob player:", tile_coords, " | custom data:", arr)
 
 func matter_detect(pos_local): # utilizado para interações entre o person e os matters
 	var tile_coords: Vector2i = matter_map.local_to_map(pos_local)
@@ -55,7 +56,8 @@ func matter_detect(pos_local): # utilizado para interações entre o person e os
 	if tile_data:
 		var arr = tile_data.get_custom_data('data')
 		if arr:
-			print("Tile sob player:", tile_coords, " | custom data:", arr)
+			pass
+			#print("Tile sob player:", tile_coords, " | custom data:", arr)
 
 func _on_detection_area_entered(area: Area2D) -> void:
 	pass # Replace with function body.
